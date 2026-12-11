@@ -583,21 +583,37 @@
   .o-bp .seal{ width:26px; height:16px; border-radius:3px; box-shadow: inset 0 0 0 1px rgba(201,164,106,.45);
                background:linear-gradient(180deg, rgba(201,164,106,.16), rgba(201,164,106,.04)); }
 
-  /* ── 2. hotel key card ──────────────────────────────────────── */
+  /* ── 2. hotel building ──────────────────────────────────────── */
 
-  .o-key .front{ display:flex; flex-direction:column; padding:14px 14px 0; gap:10px;
-                 background:linear-gradient(150deg,#20344e 0%,#14243a 58%,#0d1a29 100%);
-                 box-shadow: inset 0 0 0 1px rgba(201,164,106,.30), inset 0 1px 0 rgba(255,255,255,.07); }
-  .o-key .back { background:linear-gradient(200deg,#0f1c2c,#0a1420); }
-  .o-key .mag{ position:absolute; inset-inline:0; bottom:0; height:27%;
-               background:linear-gradient(180deg,#1a2a3e,#0f1b2a);
-               border-top:1px solid rgba(201,164,106,.28); }
-  .o-key .hole{ width:16px; height:8px; border-radius:2px; align-self:flex-end;
-                background:#0a1420; box-shadow: inset 0 0 0 1px rgba(201,164,106,.35); }
-  .o-key .chip{ width:28px; height:22px; border-radius:4px;
-                background:linear-gradient(140deg, rgba(232,208,161,.85), rgba(169,133,79,.55));
-                box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
-  .o-key .kc-rows{ display:flex; flex-direction:column; gap:8px; width:100%; align-items:flex-start; }
+  .o-htl .front{ display:flex; flex-direction:column;
+                 background:linear-gradient(168deg,#22374f 0%,#16263a 52%,#0d1a29 100%);
+                 box-shadow: inset 0 0 0 1px rgba(201,164,106,.26), inset 0 1px 0 rgba(255,255,255,.06); }
+  .o-htl .back { background:linear-gradient(200deg,#101d2e,#0a1420); }
+  .o-htl .right{ background:linear-gradient(180deg,#1d3048,#122132); }
+  .o-htl .left { background:linear-gradient(180deg,#0e1a29,#091220); }
+  .o-htl .top, .o-htl .bottom{ background:#16263a; }
+
+  .o-htl .win{ display:grid; gap:5px; padding:10px 9px 0; flex:1; }
+  .o-htl .win i{ display:block; border-radius:1px; background:rgba(138,164,198,.10);
+                 box-shadow: inset 0 0 0 1px rgba(150,175,210,.07); }
+  .o-htl .win i.lit{ background:linear-gradient(180deg, rgba(244,220,172,.94), rgba(201,164,106,.66));
+                     box-shadow: 0 0 10px rgba(232,208,161,.45), inset 0 0 0 1px rgba(255,236,202,.38); }
+  .o-htl .win.dim i{ background:rgba(120,145,178,.08); }
+  .o-htl .win.dim i.lit{ background:linear-gradient(180deg, rgba(226,200,152,.55), rgba(150,120,78,.4));
+                         box-shadow: 0 0 7px rgba(232,208,161,.22); }
+
+  .o-htl .lobby{ position:absolute; inset-inline:0; bottom:0; height:16%;
+                 background:linear-gradient(180deg, rgba(232,208,161,.20), rgba(232,208,161,.52)); }
+  .o-htl .door{ position:absolute; left:50%; bottom:0; width:22%; height:11%;
+                transform:translateX(-50%);
+                background:linear-gradient(180deg, rgba(255,242,214,.96), rgba(232,208,161,.72));
+                box-shadow: 0 0 24px rgba(232,208,161,.55); }
+  .o-htl .canopy{ position:absolute; left:-4%; right:-4%; bottom:15%; height:4%;
+                  background:linear-gradient(180deg, rgba(232,208,161,.88), rgba(140,110,70,.45));
+                  box-shadow: 0 9px 16px -7px rgba(0,0,0,.75); }
+  .o-htl .sign{ position:absolute; right:6%; top:8%; width:5.5%; height:20%;
+                background:linear-gradient(180deg, rgba(244,222,178,.92), rgba(201,164,106,.30));
+                box-shadow: 0 0 12px rgba(232,208,161,.35); }
 
   /* ── 3. passport ────────────────────────────────────────────── */
 
@@ -676,6 +692,35 @@
     .sec-glow{ opacity:.55 !important; transform:none !important; }
     .bg i{ transform:none !important; }
   }
+
+  /* ── the big ring turns in its own plane ────────────────────── */
+
+  .disc .ringwrap{
+    position:absolute;
+    inset:-8%;
+    pointer-events:none;
+    animation: spin 19s linear infinite;
+    will-change: transform;
+  }
+
+  .disc .ringwrap svg{ width:100%; height:100%; display:block; overflow:visible; }
+
+  .disc .ringsheen{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    opacity:.5;
+    background: conic-gradient(from 0deg,
+      rgba(232,208,161,0) 0deg, rgba(232,208,161,.55) 34deg,
+      rgba(232,208,161,0) 86deg, rgba(232,208,161,0) 190deg,
+      rgba(232,208,161,.30) 240deg, rgba(232,208,161,0) 292deg);
+    -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 91%, #000 93%, #000 99%, rgba(0,0,0,0) 100%);
+            mask: radial-gradient(closest-side, rgba(0,0,0,0) 91%, #000 93%, #000 99%, rgba(0,0,0,0) 100%);
+  }
+
+  .card .disc .ringwrap{ animation-duration: 27s; }
+
+  @keyframes spin{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
 
   /* ── footer ─────────────────────────────────────────────────── */
 
@@ -866,6 +911,13 @@ const المحتوى = [
   var RING = '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
              '<circle cx="50" cy="50" r="47.4" fill="none" stroke="rgba(201,164,106,.62)" ' +
              'stroke-width="1.1" stroke-dasharray="7.2 7.6" stroke-linecap="round"/></svg>';
+
+  /* إيقاع غير منتظم للشرطات: يجعل الدوران مرئيًا */
+  var RING_TURN = '<div class="ringwrap"><span class="ringsheen" aria-hidden="true"></span>' +
+                  '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+                  '<circle cx="50" cy="50" r="47.4" fill="none" stroke="rgba(201,164,106,.62)" ' +
+                  'stroke-width="1.1" stroke-dasharray="13.4 4.6 6.2 7.4 10.8 5.2 5.4 8.2" ' +
+                  'stroke-linecap="round"/></svg></div>';
   var GLOW = '<span class="glow" aria-hidden="true"></span>';
 
   function ico(key) {
@@ -881,7 +933,8 @@ const المحتوى = [
   }
 
   function disc(inner, big) {
-    return '<div class="disc' + (big ? ' disc--big' : '') + '">' + RING + GLOW + inner + '</div>';
+    return '<div class="disc' + (big ? ' disc--big' : '') + '">' +
+             (big ? RING_TURN : RING) + GLOW + inner + '</div>';
   }
 
   /* ── أشكال ثلاثية الأبعاد: كل شكل صندوق حقيقي بستّة أوجه ── */
@@ -921,15 +974,16 @@ const المحتوى = [
     },
 
     'فندق': {
-      w: 210, h: 132, d: 5, r: 10, oz: 60, k: 'key', sw: 172, base: 11,
+      w: 148, h: 236, d: 104, r: 2, oz: 70, k: 'htl', sw: 96, base: -14,
       front:
-        '<span class="mag"></span>' +
-        '<span class="hole"></span><span class="chip"></span>' +
-        '<div class="kc-rows">' +
-          '<span class="bl g" style="width:64%"></span>' +
-          '<span class="bl" style="width:42%"></span>' +
-        '</div>' + RIM,
-      back: RIM
+        '<div class="win" style="grid-template-columns:repeat(5,1fr)">' + hotelWindows(5, 9, '1001011010011011010010110100110101101001011010011011010') + '</div>' +
+        '<span class="sign"></span><span class="lobby"></span>' +
+        '<span class="door"></span><span class="canopy"></span>' + RIM,
+      back: RIM,
+      right:
+        '<div class="win dim" style="grid-template-columns:repeat(3,1fr);padding:12px 8px 34%">' + hotelWindows(3, 7, '010100100101001010010100') + '</div>',
+      left:
+        '<div class="win dim" style="grid-template-columns:repeat(3,1fr);padding:12px 8px 34%">' + hotelWindows(3, 7, '001001001000100100100100') + '</div>'
     },
 
     'جواز': {
@@ -969,6 +1023,14 @@ const المحتوى = [
       back: RIM
     }
   };
+
+  function hotelWindows(cols, rows, pattern) {
+    var out = '';
+    for (var i = 0; i < cols * rows; i++) {
+      out += '<i' + (pattern.charAt(i % pattern.length) === '1' ? ' class="lit"' : '') + '></i>';
+    }
+    return out;
+  }
 
   function objectHTML(shape) {
     var d = OBJECTS[shape] || OBJECTS['أمن'];
